@@ -109,6 +109,7 @@ function EditorInner() {
       (workflow.nodes ?? []).map((node) => ({
         id: node.id,
         type: 'datasender',
+        position: node.position,
         data: {
           label: node.name,
           disabled: node.disabled,
@@ -266,6 +267,7 @@ function EditorInner() {
         {
           id: newId,
           type: 'datasender',
+          position: basePosition,
           data: { label: newMeta.name, definition } as FlowNodeData,
         },
       ]);
@@ -429,6 +431,7 @@ function EditorInner() {
         {
           id: newId,
           type: 'datasender',
+          position: copy.position,
           data: { label: copy.name, definition: definitionsByType.get(nodeId) } as FlowNodeData,
         },
       ]);

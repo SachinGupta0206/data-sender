@@ -104,7 +104,36 @@ export default function Login() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-slate-400">
+        {!needsSetup ? (
+          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+            <p className="mb-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Default credentials</p>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-slate-500">Email</span>
+              <button
+                type="button"
+                className="font-mono text-xs text-slate-800 hover:text-brand-600 transition"
+                onClick={() => setEmail('sgupta80903@gmail.com')}
+                title="Click to fill"
+              >
+                sgupta80903@gmail.com
+              </button>
+            </div>
+            <div className="mt-1 flex items-center justify-between gap-2">
+              <span className="text-xs text-slate-500">Password</span>
+              <button
+                type="button"
+                className="font-mono text-xs text-slate-800 hover:text-brand-600 transition"
+                onClick={() => setPassword('S@chin0206')}
+                title="Click to fill"
+              >
+                S@chin0206
+              </button>
+            </div>
+            <p className="mt-2 text-[10px] text-slate-400">Click any value to auto-fill the form.</p>
+          </div>
+        ) : null}
+
+        <p className="mt-4 text-center text-xs text-slate-400">
           Self-hosted automation for your team.
         </p>
       </div>
