@@ -32,6 +32,7 @@ export function createApp(): express.Express {
         "https://svastha.fit",
         "https://www.svastha.fit",
         "https://campaign.svastha.fit",
+        "https://data-sender-gvmc.onrender.com",
         ...env.corsOrigins,
       ];
 
