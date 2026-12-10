@@ -72,19 +72,28 @@ export function createApp(): express.Express {
 
   app.use("/api", routes);
 
-  // Serve the built React app in production (single Railway service).
+  // Serve the built React app in production.
+  // Docker layout:  /app/server/dist/app.js  →  /app/client/dist
+  // Fallback tries process.cwd() in case __dirname differs between runtimes.
   const clientDist = path.resolve(__dirname, "../../client/dist");
+  const clientDistAlt = path.resolve(process.cwd(), "../client/dist");
   app.use(express.static(clientDist, { maxAge: "1h", index: false }));
+  app.use(express.static(clientDistAlt, { maxAge: "1h", index: false }));
   app.get(/^\/(?!api).*/, (_req: Request, res: Response) => {
-    res.sendFile(path.join(clientDist, "index.html"), (error) => {
-      if (error) {
+    const indexHtml = path.join(clientDist, "index.html");
+    const indexHtmlAlt = path.join(clientDistAlt, "index.html");
+    // Try primary path first, then fallback
+    res.sendFile(indexHtml, (err1) => {
+      if (!err1) return;
+      res.sendFile(indexHtmlAlt, (err2) => {
+        if (!err2) return;
         res
           .status(200)
           .type("html")
           .send(
             "<h1>Data-Sender API is running</h1><p>The web interface has not been built yet. Run <code>npm run build</code>.</p>",
           );
-      }
+      });
     });
   });
 

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: data-sender
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: APP_URL
+        value: https://data-sender-gvmc.onrender.com
+      - key: CORS_ORIGINS
+        value: https://data-sender-gvmc.onrender.com
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: BOOTSTRAP_EMAIL
+        sync: false
+      - key: BOOTSTRAP_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_NAME
+        value: Owner
