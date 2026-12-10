@@ -83,7 +83,7 @@ export default function Connections() {
       return data.url;
     },
     onSuccess: (url) => {
-      const popup = window.open(url, 'svastha-google', 'width=520,height=680');
+      const popup = window.open(url, 'datasender-google', 'width=520,height=680');
       if (!popup) {
         toast.error('Allow pop-ups for this site, then try again.');
         return;

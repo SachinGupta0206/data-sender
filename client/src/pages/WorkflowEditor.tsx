@@ -45,7 +45,7 @@ import type {
 } from '@/lib/types';
 import { cn, formatDuration, uid, uniqueName } from '@/lib/utils';
 
-const nodeTypes = { svastha: FlowNode };
+const nodeTypes = { datasender: FlowNode };
 
 function EditorInner() {
   const { id } = useParams<{ id: string }>();
@@ -108,8 +108,7 @@ function EditorInner() {
     setNodes(
       (workflow.nodes ?? []).map((node) => ({
         id: node.id,
-        type: 'svastha',
-        position: node.position,
+        type: 'datasender',
         data: {
           label: node.name,
           disabled: node.disabled,
@@ -266,8 +265,7 @@ function EditorInner() {
         ...current,
         {
           id: newId,
-          type: 'svastha',
-          position: basePosition,
+          type: 'datasender',
           data: { label: newMeta.name, definition } as FlowNodeData,
         },
       ]);
@@ -430,8 +428,7 @@ function EditorInner() {
         ...current,
         {
           id: newId,
-          type: 'svastha',
-          position: copy.position,
+          type: 'datasender',
           data: { label: copy.name, definition: definitionsByType.get(nodeId) } as FlowNodeData,
         },
       ]);

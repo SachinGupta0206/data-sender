@@ -125,7 +125,7 @@ router.get(
       if (!tokens.refreshToken) {
         return close(
           "Google did not return a refresh token",
-          "This usually means the account was already connected. Remove SVASTHA Automator from your Google account permissions and try again.",
+          "This usually means the account was already connected. Remove Data-Sender from your Google account permissions and try again.",
         );
       }
 

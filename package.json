@@ -1,8 +1,8 @@
 {
-  "name": "svastha-automator",
+  "name": "data-sender",
   "version": "1.0.0",
   "private": true,
-  "description": "SVASTHA Automator - self-hosted visual automation platform (MERN + TypeScript)",
+  "description": "Data-Sender - self-hosted visual automation platform (MERN + TypeScript)",
   "engines": {
     "node": ">=20"
   },

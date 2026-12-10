@@ -1,8 +1,8 @@
-import type { NextFunction, Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
-import { env } from '../config/env';
-import { AppError } from '../lib/errors';
-import { User, type UserRole } from '../models/User';
+import type { NextFunction, Request, Response } from "express";
+import jwt from "jsonwebtoken";
+import { env } from "../config/env";
+import { AppError } from "../lib/errors";
+import { User, type UserRole } from "../models/User";
 
 export interface AuthUser {
   id: string;
@@ -27,24 +27,32 @@ export interface JwtPayload {
 }
 
 export function signToken(payload: JwtPayload): string {
-  return jwt.sign(payload, env.jwtSecret, { expiresIn: env.jwtExpiresIn } as jwt.SignOptions);
+  return jwt.sign(payload, env.jwtSecret, {
+    expiresIn: env.jwtExpiresIn,
+  } as jwt.SignOptions);
 }
 
 function extractToken(req: Request): string | undefined {
   const header = req.headers.authorization;
-  if (header?.startsWith('Bearer ')) return header.slice(7).trim();
-  const cookie = (req as Request & { cookies?: Record<string, string> }).cookies?.svastha_token;
+  if (header?.startsWith("Bearer ")) return header.slice(7).trim();
+  const cookie = (req as Request & { cookies?: Record<string, string> }).cookies
+    ?.datasender_token;
   return cookie;
 }
 
-export async function requireAuth(req: Request, _res: Response, next: NextFunction): Promise<void> {
+export async function requireAuth(
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const token = extractToken(req);
     if (!token) throw AppError.unauthorized();
 
     const payload = jwt.verify(token, env.jwtSecret) as JwtPayload;
     const user = await User.findById(payload.sub).lean();
-    if (!user || !user.active) throw AppError.unauthorized('Account is disabled');
+    if (!user || !user.active)
+      throw AppError.unauthorized("Account is disabled");
 
     req.user = {
       id: String(user._id),
@@ -55,7 +63,7 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
     next();
   } catch (error) {
     if (error instanceof AppError) return next(error);
-    next(AppError.unauthorized('Session expired — please sign in again'));
+    next(AppError.unauthorized("Session expired — please sign in again"));
   }
 }
 

@@ -81,7 +81,7 @@ export function createApp(): express.Express {
           .status(200)
           .type("html")
           .send(
-            "<h1>SVASTHA Automator API is running</h1><p>The web interface has not been built yet. Run <code>npm run build</code>.</p>",
+            "<h1>Data-Sender API is running</h1><p>The web interface has not been built yet. Run <code>npm run build</code>.</p>",
           );
       }
     });

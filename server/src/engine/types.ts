@@ -1,26 +1,26 @@
 /**
- * Core contracts for the SVASTHA Automator execution engine.
+ * Core contracts for the Data-Sender execution engine.
  *
  * Everything the UI renders (node palette, config forms, help text) is derived from
  * the `NodeDefinition` objects registered in `engine/registry.ts`. Adding a new
  * integration therefore means writing ONE file - no frontend changes required.
  */
 
-export type NodeGroup = 'trigger' | 'action' | 'logic' | 'transform';
+export type NodeGroup = "trigger" | "action" | "logic" | "transform";
 
 export type PropertyType =
-  | 'string'
-  | 'text'
-  | 'number'
-  | 'boolean'
-  | 'select'
-  | 'multiselect'
-  | 'json'
-  | 'code'
-  | 'keyValue'
-  | 'collection'
-  | 'connection'
-  | 'notice';
+  | "string"
+  | "text"
+  | "number"
+  | "boolean"
+  | "select"
+  | "multiselect"
+  | "json"
+  | "code"
+  | "keyValue"
+  | "collection"
+  | "connection"
+  | "notice";
 
 export interface PropertyOption {
   label: string;
@@ -51,7 +51,7 @@ export interface NodeProperty {
   /** Set false for properties that must not run through the expression resolver. */
   resolveExpressions?: boolean;
   /** Language hint for `code` properties. */
-  language?: 'javascript' | 'json' | 'html' | 'plaintext';
+  language?: "javascript" | "json" | "html" | "plaintext";
   rows?: number;
 }
 
@@ -85,7 +85,7 @@ export interface NodeDefinition {
   outputs: NodeOutputDefinition[];
   properties: NodeProperty[];
   /** Trigger-only: how the workflow is started. */
-  triggerKind?: 'webhook' | 'schedule' | 'manual';
+  triggerKind?: "webhook" | "schedule" | "manual";
   docsUrl?: string;
   /** Executed for action/logic/transform nodes. Triggers may omit it. */
   execute?: (ctx: NodeExecutionContext) => Promise<NodeExecutionResult>;
@@ -105,7 +105,7 @@ export interface WorkflowNode {
    */
   pinnedData?: unknown;
   /** What to do when this node throws: stop the run, or continue with the error payload. */
-  onError?: 'stop' | 'continue';
+  onError?: "stop" | "continue";
   /** Automatic retries for transient failures. */
   retryOnFail?: boolean;
   maxTries?: number;
@@ -168,26 +168,26 @@ export interface NodeExecutionContext {
 export type NodeExecutionResult =
   | {
       /** Normal completion. */
-      kind: 'output';
+      kind: "output";
       data: Record<string, unknown>;
       /** Restrict which output handles continue. Defaults to ['main']. */
       outputs?: string[];
     }
   | {
       /** Stop this branch without failing the run (used by Filter). */
-      kind: 'stop';
+      kind: "stop";
       data?: Record<string, unknown>;
       reason?: string;
     }
   | {
       /** Pause and resume after `resumeAt` (used by Delay). */
-      kind: 'wait';
+      kind: "wait";
       resumeAt: Date;
       data: Record<string, unknown>;
     }
   | {
       /** Run the `handle` branch once per element, then fire `done` (used by Loop). */
-      kind: 'fanOut';
+      kind: "fanOut";
       items: Array<Record<string, unknown>>;
       handle: string;
       doneData?: Record<string, unknown>;
@@ -197,7 +197,7 @@ export interface RunStepRecord {
   nodeId: string;
   nodeName: string;
   nodeType: string;
-  status: 'success' | 'error' | 'skipped' | 'stopped' | 'waiting';
+  status: "success" | "error" | "skipped" | "stopped" | "waiting";
   input?: unknown;
   output?: unknown;
   error?: string;

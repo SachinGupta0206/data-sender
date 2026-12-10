@@ -1,5 +1,5 @@
 {
-  "name": "svastha-automator-server",
+  "name": "data-sender-server",
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",

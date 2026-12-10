@@ -17,7 +17,7 @@ export default function Login() {
     try {
       if (needsSetup) {
         await setup(name, email, password);
-        toast.success('Welcome to SVASTHA Automator');
+        toast.success('Welcome to Data-Sender');
       } else {
         await login(email, password);
       }
@@ -38,7 +38,7 @@ export default function Login() {
               <circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none" />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">SVASTHA Automator</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Data-Sender</h1>
           <p className="mt-1.5 text-sm text-slate-500">
             {needsSetup
               ? 'Create the owner account to get started.'

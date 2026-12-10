@@ -1,13 +1,13 @@
-import { Types } from 'mongoose';
-import { env } from '../config/env';
-import { decryptJson } from '../lib/crypto';
-import { toErrorMessage } from '../lib/errors';
-import { logger } from '../lib/logger';
-import { Connection } from '../models/Connection';
-import { Workflow } from '../models/Workflow';
-import { getTransporter } from './nodes/sendEmail';
-import { enqueueRun } from './queue';
-import type { WorkflowNode } from './types';
+import { Types } from "mongoose";
+import { env } from "../config/env";
+import { decryptJson } from "../lib/crypto";
+import { toErrorMessage } from "../lib/errors";
+import { logger } from "../lib/logger";
+import { Connection } from "../models/Connection";
+import { Workflow } from "../models/Workflow";
+import { getTransporter } from "./nodes/sendEmail";
+import { enqueueRun } from "./queue";
+import type { WorkflowNode } from "./types";
 
 export interface FailureContext {
   workflowId: string;
@@ -58,7 +58,7 @@ export async function handleRunFailure(context: FailureContext): Promise<void> {
   } catch (error) {
     logger.warn(
       { runId: context.runId, err: toErrorMessage(error) },
-      'Failure handler could not run',
+      "Failure handler could not run",
     );
   }
 }
@@ -68,11 +68,15 @@ async function triggerErrorWorkflow(
   payload: Record<string, unknown>,
   context: FailureContext,
 ): Promise<void> {
-  if (!errorWorkflowId || !Types.ObjectId.isValid(String(errorWorkflowId))) return;
+  if (!errorWorkflowId || !Types.ObjectId.isValid(String(errorWorkflowId)))
+    return;
 
   // Guard against a handler that fails and re-triggers itself forever.
   if (String(errorWorkflowId) === context.workflowId) {
-    logger.warn({ workflow: context.workflowId }, 'A workflow cannot be its own error handler');
+    logger.warn(
+      { workflow: context.workflowId },
+      "A workflow cannot be its own error handler",
+    );
     return;
   }
 
@@ -80,11 +84,20 @@ async function triggerErrorWorkflow(
   if (!handler || !handler.active) return;
 
   const nodes = handler.nodes as unknown as WorkflowNode[];
-  const trigger = nodes.find((node) => node.type === 'manualTrigger') ?? nodes[0];
+  const trigger =
+    nodes.find((node) => node.type === "manualTrigger") ?? nodes[0];
   if (!trigger) return;
 
-  await enqueueRun({ workflow: handler, triggerNode: trigger, payload, mode: 'manual' });
-  logger.info({ handler: handler.name, runId: context.runId }, 'Error workflow triggered');
+  await enqueueRun({
+    workflow: handler,
+    triggerNode: trigger,
+    payload,
+    mode: "manual",
+  });
+  logger.info(
+    { handler: handler.name, runId: context.runId },
+    "Error workflow triggered",
+  );
 }
 
 async function sendErrorEmail(
@@ -92,7 +105,7 @@ async function sendErrorEmail(
   payload: Record<string, any>,
   context: FailureContext,
 ): Promise<void> {
-  const recipients = String(settings.errorEmailTo ?? '')
+  const recipients = String(settings.errorEmailTo ?? "")
     .split(/[,;]/)
     .map((address) => address.trim())
     .filter(Boolean);
@@ -100,7 +113,7 @@ async function sendErrorEmail(
   if (!settings.errorEmailConnection) return;
 
   const connection = await Connection.findById(settings.errorEmailConnection)
-    .select('+data')
+    .select("+data")
     .lean();
   if (!connection) return;
 
@@ -109,11 +122,11 @@ async function sendErrorEmail(
 
   const stepLine = payload.error.stepName
     ? `<p>It stopped at <strong>${escapeHtml(payload.error.stepName)}</strong>.</p>`
-    : '';
+    : "";
 
   await transporter.sendMail({
     from: config.fromName
-      ? `"${String(config.fromName).replace(/"/g, '')}" <${config.fromEmail}>`
+      ? `"${String(config.fromName).replace(/"/g, "")}" <${config.fromEmail}>`
       : String(config.fromEmail),
     to: recipients,
     subject: `Workflow failed: ${context.workflowName}`,
@@ -123,18 +136,18 @@ async function sendErrorEmail(
       <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;white-space:pre-wrap;font-size:13px">${escapeHtml(
         context.error,
       )}</pre>
-      <p><a href="${payload.run.url}">Open the run in SVASTHA Automator</a></p>
+      <p><a href="${payload.run.url}">Open the run in Data-Sender</a></p>
     `,
     text: `${context.workflowName} failed.\n\n${context.error}\n\n${payload.run.url}`,
   });
 
-  logger.info({ runId: context.runId, recipients }, 'Failure alert sent');
+  logger.info({ runId: context.runId, recipients }, "Failure alert sent");
 }
 
 function escapeHtml(value: string): string {
   return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

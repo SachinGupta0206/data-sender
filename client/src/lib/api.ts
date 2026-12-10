@@ -1,9 +1,9 @@
-import axios, { type AxiosError } from 'axios';
+import axios, { type AxiosError } from "axios";
 
-const TOKEN_KEY = 'svastha.token';
+const TOKEN_KEY = "datasender.token";
 
 export const api = axios.create({
-  baseURL: '/api',
+  baseURL: "/api",
   withCredentials: true,
 });
 
@@ -16,9 +16,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error: AxiosError<{ error?: string }>) => {
-    if (error.response?.status === 401 && !location.pathname.startsWith('/login')) {
+    if (
+      error.response?.status === 401 &&
+      !location.pathname.startsWith("/login")
+    ) {
       localStorage.removeItem(TOKEN_KEY);
-      location.href = '/login';
+      location.href = "/login";
     }
     return Promise.reject(error);
   },
@@ -39,7 +42,10 @@ interface ApiErrorShape {
 }
 
 /** Turns an axios failure into a sentence worth showing a person. */
-export function errorMessage(error: unknown, fallback = 'Something went wrong'): string {
+export function errorMessage(
+  error: unknown,
+  fallback = "Something went wrong",
+): string {
   const axiosError = error as AxiosError<ApiErrorShape>;
   const data = axiosError?.response?.data;
   if (data?.error) {
@@ -49,6 +55,7 @@ export function errorMessage(error: unknown, fallback = 'Something went wrong'):
     }
     return data.error;
   }
-  if (axiosError?.message === 'Network Error') return 'Cannot reach the server.';
+  if (axiosError?.message === "Network Error")
+    return "Cannot reach the server.";
   return axiosError?.message || fallback;
 }

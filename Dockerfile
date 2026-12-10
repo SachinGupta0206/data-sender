@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ---------------------------------------------------------------------------
-# SVASTHA Automator — single-image build (API + worker + web UI)
+# Data-Sender — single-image build (API + worker + web UI)
 # ---------------------------------------------------------------------------
 FROM node:22-slim AS build
 

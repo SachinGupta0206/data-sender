@@ -38,7 +38,7 @@ export default function Layout() {
             </svg>
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-bold tracking-tight text-slate-900">SVASTHA</div>
+            <div className="text-sm font-bold tracking-tight text-slate-900">Data-Sender</div>
             <div className="text-xs font-medium text-slate-500">Automator</div>
           </div>
         </div>
